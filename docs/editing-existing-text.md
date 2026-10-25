@@ -35,6 +35,12 @@ can opt in to installed fonts instead: a font without an open-licence declaratio
 accepted when its OS/2 `fsType` permits editable embedding, and the user answers for its
 licence when sharing the PDF (#2077). Interface fallback fonts are never exported.
 
+Text set in another face than its own, a standard font (not embedded) or fallback outlines, is
+never silent (#2378). The edit names the face and the characters the text's own font can't show:
+`Document::edit_substitutions` holds them, the app says so after Apply, and `text_edit` returns
+them in `warnings`. Measuring a draft (`text_edit_layout`) reports the same `substituted` and
+`missing` before Apply, so an editor can warn while the user types, or offer another font first.
+
 The full selected program, glyph mappings, widths and Unicode text are embedded in the PDF.
 Saving and reopening therefore needs no locally installed font. Editing the same text again
 reuses the font resource the page already has, and every resource made from one program
